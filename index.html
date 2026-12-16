@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantifier Challenge</title>
+<style>
+:root{--ink:#28394a;--blue:#287fa0;--teal:#4aa7a0;--cream:#fffaf0;--pink:#f5dce2;--yellow:#ffe9a8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#e9f4f3,#fff7ed);font-family:Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1000px;margin:auto;padding:20px}header{background:linear-gradient(120deg,#d9edf0,#f8e4e8);border:1px solid #c9dfe1;border-radius:22px;padding:22px;display:flex;gap:18px;align-items:center}
+.hero-art{width:170px;max-width:30%;height:145px;border-radius:16px;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:52px;flex-shrink:0}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-size:12px;color:#527987;font-weight:bold}h1{font-size:clamp(25px,4vw,38px);margin:7px 0;color:#245a70}header p{margin:0;line-height:1.45}
+.players{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.player{background:#fff;border:1px solid #d5e3e3;border-radius:999px;padding:9px 14px;font-weight:bold}.player.active{background:#fff0c8;border-color:#e8c15d}
+main{display:grid;grid-template-columns:1fr 1.25fr;gap:15px}.card{background:rgba(255,255,255,.86);border:1px solid #d8e5e3;border-radius:18px;padding:18px;box-shadow:0 6px 18px #49656a12}h2{font-size:20px;color:#28647b;margin:0 0 12px}.rounds{display:grid;gap:9px}.round{padding:12px;border-radius:12px;background:#f2f8f7;border:1px solid #dbe9e7;text-align:left;color:var(--ink);font:inherit;width:100%;cursor:pointer}.round:hover{border-color:#78aeb2;background:#eaf5f5}.round:focus-visible{outline:3px solid #e6bd52;outline-offset:2px}.round strong{display:block}.round small{color:#607782}.round.current{background:#fff4d8;border-color:#e9cf83}
+.progress{height:9px;background:#e8efee;border-radius:20px;margin:12px 0;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#4aa7a0,#287fa0);transition:.25s}
+.question{font-size:18px;line-height:1.5;margin:12px 0}.sub{color:#637985;font-size:13px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.answer{border:1px solid #cbdcde;border-radius:12px;background:#f8fbfa;padding:12px;text-align:left;font-size:15px;color:var(--ink);cursor:pointer}.answer:hover{background:#eaf5f5;border-color:#78aeb2;transform:translateY(-1px)}.answer:focus-visible{outline:3px solid #e6bd52;outline-offset:2px}.answer.correct{background:#e5f6e9;border-color:#78bd87}.answer.wrong{background:#fff0ee;border-color:#d9948d}.answer:disabled{cursor:default}
+.feedback{margin-top:13px;padding:12px;border-radius:12px;background:#f1f6f5;min-height:48px;line-height:1.45}.feedback.good{background:#e8f6eb;color:#285d39}.feedback.bad{background:#fff0ed;color:#87433e}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:11px;background:#287fa0;color:white;font-weight:bold;padding:11px 16px;cursor:pointer}.btn.soft{background:#e8f0f0;color:#315b68}.btn:disabled{opacity:.45;cursor:default}.score{font-weight:bold;color:#28647b}
+.field{width:100%;border:1px solid #cbdcde;border-radius:10px;padding:11px;font-size:16px;margin:7px 0}.story{background:#fff8e8;border:1px dashed #e2c77d;padding:14px;border-radius:14px;line-height:2}
+.story input{width:125px;max-width:100%;border:1px solid #d7c58c;border-radius:7px;padding:7px;font-size:15px}
+footer{text-align:center;color:#72858a;font-size:12px;margin:18px}
+@media(max-width:740px){main{grid-template-columns:1fr}.hero-art{width:90px;height:90px;font-size:38px}.answers{grid-template-columns:1fr}}
+</style>
+<style id="side-character-layout">
+.wrap{position:relative;max-width:1280px}
+.side-character{position:absolute;z-index:0;pointer-events:none;width:155px;height:auto;object-fit:contain;filter:drop-shadow(0 7px 8px rgba(34,58,65,.20))}
+.side-kolbasya{left:4px;top:265px}
+.side-sosisa{right:4px;top:265px}
+header,.players,main,footer{position:relative;z-index:1}
+main{margin-left:165px;margin-right:165px}
+@media(max-width:1050px){
+ .side-character{width:112px;opacity:.86}
+ main{margin-left:112px;margin-right:112px}
+}
+@media(max-width:760px){
+ .side-character{width:72px;opacity:.38;top:225px}
+ main{margin-left:0;margin-right:0}
+}
+</style>
+
+</head><body><div class="wrap">
+<img class="side-character side-kolbasya" src="assets/kolbasya.png" alt="Kolbasya">
+<img class="side-character side-sosisa" src="assets/sosisa.png" alt="Sosisa">
+<header><div><div class="kicker">A gentle B1 grammar challenge</div><h1>Quantifier Challenge</h1><p>Some, any, much, many, a lot of, a few & a little. Take your time — the goal is to think, not to rush!</p></div></header>
+<div class="players"><span class="player active" id="p0">🌟 Sasha · <b id="s0">0</b></span><span class="player" id="p1">🦋 Ulliana · <b id="s1">0</b></span><span class="player" id="p2">🌈 Vicky · <b id="s2">0</b></span> </div>
+<main><section class="card"><h2>Today's plan</h2><div class="rounds">
+<button type="button" class="round current round-nav" id="r0"><strong>1. Choose wisely</strong><small>Pick the quantifier that fits.</small></button>
+<button type="button" class="round round-nav" id="r1"><strong>2. Spot the mistake</strong><small>Find and fix the grammar problem.</small></button>
+<button type="button" class="round round-nav" id="r2"><strong>3. What would you say?</strong><small>Complete everyday situations.</small></button></div>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="sub" id="progressText">Question 1 of 5 · Round 1</div>
+<div class="feedback" id="sideNote">Kolbasya says: “No pressure. Even I need a snack break to think.”</div>
+<div class="actions"><button class="btn soft" id="restart">Start again</button><button class="btn" id="shuffle">🔀 Shuffle questions</button></div></section>
+<section class="card"><div class="sub" id="roundLabel">ROUND 1 · CHOOSE WISELY</div><h2 id="heading">A little grammar detective work</h2><div id="task"></div><div class="feedback" id="feedback">Choose an answer when you're ready. You can take your time.</div><div class="actions"><button class="btn" id="check" disabled>Check answer</button><button class="btn soft" id="next" disabled>Next question</button></div></section></main>
+<footer>Made for Sasha, Ulliana & Vicky · B1 quantifiers · No timer, no penalties</footer></div>
+<script>
+const rounds=[
+{label:"ROUND 1 · CHOOSE WISELY",title:"Pick the best quantifier",items:[
+{q:"There isn't ___ milk left, so we need to buy some.",opts:["many","a few","much"],a:2,why:"Milk is uncountable, so we use much in a negative sentence."},
+{q:"I've got ___ friends who can help me.",opts:["a little","a few","much"],a:1,why:"Friends are countable plural nouns. A few means some, but not many."},
+{q:"How ___ time do we have?",opts:["many","much","a lot"],a:1,why:"Time is uncountable, so the question uses how much."},
+{q:"There are ___ interesting places to visit here.",opts:["a lot of","much","a little"],a:0,why:"Places are countable plural; a lot of works with countable and uncountable nouns."},
+{q:"Would you like ___ more tea?",opts:["any","many","some"],a:2,why:"We commonly use some in offers and requests."},
+{q:"___ gestures mean different things in different countries.",opts:["A lot","A lot of"],a:2,why:"Use a lot of before a plural noun: a lot of gestures."},
+{q:"I'm afraid I have ___ time to revise for the exam. I might fail.",opts:["a little","little"],a:1,why:"Little means not enough; the next sentence tells us the speaker may fail."},
+{q:"___ Canadians speak French.",opts:["Many","A few"],a:0,why:"Many is used with plural countable nouns. It means a large number."},
+{q:"How ___ money do teens spend on their phones and tablets?",opts:["much","a lot of"],a:0,why:"In questions with how, use how much with the uncountable noun money."},
+{q:"There are now over 400 million mother-tongue speakers of English, but there are ___ more people who use English as a second language.",opts:["many","much","a few"],a:0,why:"People is plural and countable, so many is correct."},
+{q:"There are many more people ___ use English as a second language.",opts:["which","where","who"],a:2,why:"Who refers to people."}
+]},
+{label:"ROUND 2 · SPOT THE MISTAKE",title:"Can you fix the sentence?",items:[
+{q:"There aren't much students in the classroom.",opts:["There isn't many students…","There aren't many students…","There aren't a little students…"],a:1,why:"Students are countable plural, so use many."},
+{q:"I have a little close friends.",opts:["I have a few close friends.","I have much close friends.","I have any close friends."],a:0,why:"Friends are countable plural, so a few is correct."},
+{q:"Is there some juice in the fridge?",opts:["Are there much juice…?","Is there any juice in the fridge?","Is there many juice…?"],a:1,why:"In neutral questions, any is the usual choice."},
+{q:"We haven't got many time.",opts:["We haven't got a few time.","We haven't got much time.","We haven't got many times."],a:1,why:"Time meaning 'available time' is uncountable: much time."},
+{q:"She bought a few bread rolls and a little apples.",opts:["…a few bread rolls and a few apples.","…a little bread rolls and a few apples.","…a few bread rolls and a little apples."],a:0,why:"Both nouns are countable plural, so use a few with both."},
+{q:"However, estimates vary because there aren't ___ official figures.",opts:["some","any","little"],a:1,why:"Any is used in negative sentences: there aren't any official figures."},
+{q:"English is still the main language in countries ___ were once ex-British colonies.",opts:["who","where","which"],a:2,why:"Which refers to things or places; here it refers to countries."},
+{q:"People need to use English in ___ official situations, such as in government and education.",opts:["some","any","little"],a:1,why:"Any is natural when referring generally to situations of this kind."},
+{q:"Some phrasal verbs have ___ different meanings — that's why they're so difficult to learn.",opts:["few","a few"],a:1,why:"A few means some; few without a means hardly any."},
+{q:"Teens spend ___ money on their phones and tablets.",opts:["a lot of","much"],a:0,why:"A lot of is natural in affirmative sentences with the uncountable noun money."},
+{q:"It's difficult to choose between the ___ other languages.",opts:["much","a few","many"],a:2,why:"Languages is a plural countable noun, so many is correct."}
+]},
+{label:"ROUND 3 · WHAT WOULD YOU SAY?",title:"Complete the situation",items:[
+{q:"Your friend is hungry, but there's only ___ food left.",opts:["a little","a few","many"],a:0,why:"Food is uncountable here, so a little is correct."},
+{q:"You have ___ minutes before the lesson starts.",opts:["a little","much","a few"],a:2,why:"Minutes are countable plural, so a few fits."},
+{q:"Someone offers you coffee. You'd like ___, please.",opts:["any","many","some"],a:2,why:"Some is natural in a polite acceptance of an offer."},
+{q:"You have ___ homework today, so you can't go out.",opts:["many","a few","a lot of"],a:2,why:"Homework is uncountable; a lot of works naturally here."},
+{q:"There are ___ things I'd like to tell you.",opts:["a little","much","a few"],a:2,why:"Things are countable plural, so a few is correct."},
+{q:"The other languages ___ belong to the local people can be difficult to choose between.",opts:["that","who","— (no word)"],a:0,why:"That can introduce a defining relative clause referring to things."},
+{q:"It's difficult to know the number of second-language English speakers because ___ the ex-British colonies are in poor parts of the world.",opts:["— (no word)","where","which"],a:0,why:"No relative word is needed here: because introduces the reason clause."},
+{q:"In some places, ___ people often don't get an education.",opts:["any","much","many"],a:2,why:"People is plural and countable, so many is correct."},
+{q:"This means that only a small percentage of the local population can speak English really well, but ___ can say a few words in English.",opts:["any","many","much"],a:1,why:"Many stands for many people; it refers back to the local population."},
+{q:"She can speak ___ Arabic because she lived in Morocco for a year.",opts:["much","a little"],a:1,why:"A little means she knows some Arabic — a small amount."},
+{q:"There are ___ people in my class who can speak two languages fluently.",opts:["a few","a little"],a:0,why:"People is plural and countable, so a few is correct."}
+]}
+ ];
+const originalRounds=JSON.parse(JSON.stringify(rounds));
+function shuffleArray(arr){for(let n=arr.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[arr[n],arr[j]]=[arr[j],arr[n]];}return arr;}
+function shuffleGame(){
+  rounds.forEach((round,n)=>{
+    const fresh=JSON.parse(JSON.stringify(originalRounds[n]));
+    fresh.items.forEach(item=>{
+      const correct=item.opts[item.a];
+      const opts=shuffleArray(item.opts);
+      item.opts=opts;
+      item.a=opts.indexOf(correct);
+    });
+    rounds[n].items=shuffleArray(fresh.items);
+  });
+  r=0;i=0;score=0;playerTurn=0;playerScores=[0,0,0];
+  [0,1,2].forEach(n=>$("s"+n).textContent="0");
+  $("sideNote").textContent="Fresh questions and shuffled answers — enjoy!";
+  render();
+}
+let r=0,i=0,choice=null,score=0,done=false,playerTurn=0,playerScores=[0,0,0];
+const $=x=>document.getElementById(x);
+function render(){let item=rounds[r].items[i];choice=null;done=false;document.querySelectorAll(".player[id^=p]").forEach((el,n)=>el.classList.toggle("active",n===playerTurn));$("sideNote").textContent=["Sasha","Ulliana","Vicky"][playerTurn]+", you're up! Take your time.";$("roundLabel").textContent=rounds[r].label;$("heading").textContent=rounds[r].title;$("task").innerHTML=`<div class="question">${item.q}</div><div class="answers">${item.opts.map((o,n)=>`<button class="answer" data-n="${n}">${String.fromCharCode(65+n)}. ${o}</button>`).join("")}</div>`;$("task").querySelectorAll(".answer").forEach(b=>b.onclick=()=>{if(done)return;choice=+b.dataset.n;$("check").disabled=false;submitAnswer();});$("feedback").className="feedback";$("feedback").textContent="Choose an answer when you're ready. You can take your time.";$("check").disabled=true;$("next").disabled=true;$("next").textContent=(r===2&&i===rounds[r].items.length-1)?"See results":"Next question";$("progressText").textContent=`Question ${i+1} of ${rounds[r].items.length} · Round ${r+1}`;$("bar").style.width=((rounds.slice(0,r).reduce((sum,x)=>sum+x.items.length,0)+i)/rounds.reduce((sum,x)=>sum+x.items.length,0)*100)+"%";[0,1,2].forEach(n=>$("r"+n).classList.toggle("current",n===r));}
+function submitAnswer(){if(choice===null||done)return;done=true;let item=rounds[r].items[i],ok=choice===item.a;if(ok){score+=1;playerScores[playerTurn]++;$("s"+playerTurn).textContent=playerScores[playerTurn];$("feedback").className="feedback good";$("feedback").textContent="Lovely! "+item.why;$("sideNote").textContent="Sosisa: “Exactly! You spotted the clue.”";}else{$("feedback").className="feedback bad";$("feedback").textContent="Good try! The best answer is “"+item.opts[item.a]+"”. "+item.why;$("sideNote").textContent="Kolbasya: “No worries. That's how we learn.”";} $("task").querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(+b.dataset.n===item.a)b.classList.add("correct");if(+b.dataset.n===choice&& !ok)b.classList.add("wrong");});$("check").disabled=true;$("next").disabled=false;}
+$("check").onclick=submitAnswer;
+$("next").onclick=()=>{if(!done)return;playerTurn=(playerTurn+1)%3;if(i<rounds[r].items.length-1)i++;else if(r<2){r++;i=0;}else{finish();return;}render();};
+function finish(){$("roundLabel").textContent="QUEST COMPLETE";$("heading").textContent="Well done, team!";$("task").innerHTML=`<div class="question">You finished all three rounds. Your team score is <strong>${score}/${rounds.reduce((sum,x)=>sum+x.items.length,0)}</strong>.</div><p>${["Sasha","Ulliana","Vicky"].map((n,k)=>n+": "+playerScores[k]+"/"+rounds.reduce((sum,x)=>sum+x.items.length,0)).join(" · ")}</p><p>Remember: countable plural nouns often take <em>many</em> or <em>a few</em>; uncountable nouns often take <em>much</em> or <em>a little</em>. <em>A lot of</em> works with both.</p>`;$("feedback").className="feedback good";$("feedback").textContent="Kolbasya and Sosisa are proud of you. Take a little bow!";$("check").disabled=true;$("next").disabled=true;$("progressText").textContent=`All ${rounds.reduce((sum,x)=>sum+x.items.length,0)} questions completed`;$("bar").style.width="100%";}
+$("restart").onclick=()=>{r=0;i=0;score=0;playerTurn=0;playerScores=[0,0,0];[0,1,2].forEach(n=>$("s"+n).textContent="0");$("sideNote").textContent="No pressure — take your time.";render();};
+$("shuffle").onclick=shuffleGame;
+[0,1,2].forEach(n=>$("r"+n).addEventListener("click",()=>{r=n;i=0;render();}));
+render();
+</script></body></html>
